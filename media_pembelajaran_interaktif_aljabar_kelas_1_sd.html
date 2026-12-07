@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Modul Aljabar Kelas 1 SD/MI — Aktivitas Interaktif & Latihan Formatif</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --terracotta: #C84B31;
+      --terracotta-dark: #9E3722;
+      --warm-orange: #F28F3B;
+      --cream-bg: #FFFDF9;
+      --soft-teal: #10B981;
+    }
+
+    body {
+      font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+      background-color: #FFFDF9;
+      color: #292524;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+    }
+
+    /* Pola latar belakang ceria namun bersih */
+    .bg-modul-pattern {
+      background-color: #FFFDF9;
+      background-image: radial-gradient(#FDE6D2 1.8px, transparent 1.8px);
+      background-size: 26px 26px;
+    }
+
+    /* Tombol 3D ramah sentuh anak SD */
+    .btn-3d {
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+    }
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 0 rgba(0, 0, 0, 0.2) !important;
+    }
+
+    /* Animasi kancing saat dicoret */
+    @keyframes popCross {
+      0% { transform: scale(0.4) rotate(-15deg); opacity: 0; }
+      70% { transform: scale(1.15) rotate(4deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .animate-cross {
+      animation: popCross 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes bounceSoft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    .animate-bounce-soft {
+      animation: bounceSoft 2.4s ease-in-out infinite;
+    }
+
+    /* Efek kancing jahit 4 lubang */
+    .sewing-button {
+      box-shadow:
+        0 5px 0 0 rgba(0, 0, 0, 0.18),
+        inset 0 3px 5px rgba(255, 255, 255, 0.55),
+        inset 0 -3px 5px rgba(0, 0, 0, 0.18);
+      transition: transform 0.18s ease, opacity 0.25s ease, filter 0.25s ease;
+    }
+    .sewing-button:hover:not(.crossed) {
+      transform: scale(1.07);
+    }
+    .sewing-button.crossed {
+      opacity: 0.42;
+      filter: grayscale(45%);
+      transform: scale(0.93);
+      box-shadow: 0 2px 0 0 rgba(0, 0, 0, 0.12);
+    }
+
+    /* Slot kalimat keluarga bilangan yang aktif dipilih */
+    .slot-active {
+      outline: 3px solid #F28F3B;
+      outline-offset: 2px;
+      background-color: #FFF7ED !important;
+      border-color: #C84B31 !important;
+    }
+  </style>
+</head>
+<body class="bg-modul-pattern min-h-screen flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- HEADER UTAMA & NAVIGASI TAB PEMISAH (AKTIVITAS vs LATIHAN FORMATIF)   -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-30 bg-[#FFFDF9]/95 backdrop-blur border-b-4 border-[#C84B31] shadow-sm">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- Identitas Modul -->
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#C84B31] to-[#F28F3B] text-white flex items-center justify-center font-display text-2xl font-bold shadow-md border-2 border-amber-200 shrink-0">
+              ±
+            </div>
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-[#FDECE6] text-[#C84B31] border border-[#F5B8A8]">
+                <span>E-Modul Aljabar</span>
+                <span>•</span>
+                <span>Kelas 1 SD/MI (Hal. 29–30)</span>
+              </div>
+              <h1 class="font-display text-lg sm:text-2xl font-bold text-stone-800 leading-tight">
+                Pengurangan & Keluarga Bilangan
+              </h1>
+            </div>
+          </div>
+
+          <!-- Tombol Panduan Ringkas -->
+          <button
+            id="btnGuideToggle"
+            type="button"
+            onclick="toggleGuide()"
+            aria-expanded="false"
+            class="btn-3d px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-xs sm:text-sm border-2 border-amber-300 shadow-[0_3px_0_0_#FCD34D] shrink-0"
+          >
+            📘 Petunjuk
+          </button>
+        </div>
+
+        <!-- DUA TAB UTAMA TERPISAH -->
+        <nav aria-label="Navigasi Bagian Utama" class="grid grid-cols-2 gap-2.5 w-full lg:w-auto">
+          <button
+            id="mainTabAct"
+            type="button"
+            onclick="switchMainTab('aktivitas')"
+            class="btn-3d px-3 sm:px-5 py-3 rounded-2xl font-display font-bold text-sm sm:text-base text-left sm:text-center border-2 transition-all bg-[#C84B31] text-white border-[#9E3722] shadow-[0_4px_0_0_#7C2D12]"
+          >
+            <span class="block text-[11px] font-sans font-extrabold uppercase tracking-wider opacity-90">Bagian 1 • Eksplorasi</span>
+            <span>🎯 F. Aktivitas Interaktif</span>
+          </button>
+
+          <button
+            id="mainTabQuiz"
+            type="button"
+            onclick="switchMainTab('formatif')"
+            class="btn-3d px-3 sm:px-5 py-3 rounded-2xl font-display font-bold text-sm sm:text-base text-left sm:text-center border-2 transition-all bg-white text-stone-700 hover:bg-orange-50 border-[#F28F3B] shadow-[0_4px_0_0_#FDBA74]"
+          >
+            <span class="block text-[11px] font-sans font-extrabold uppercase tracking-wider text-[#C84B31]">Bagian 2 • Evaluasi Mandiri</span>
+            <span>📝 G. Latihan Formatif</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Panel Petunjuk Penggunaan (Dapat dibuka/tutup) -->
+    <div id="guideDrawer" class="hidden bg-orange-50 border-t-2 border-orange-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+        <div class="bg-white rounded-2xl p-4 border-2 border-[#F5B8A8]">
+          <h2 class="font-display text-base font-bold text-[#C84B31] mb-1">🎯 Bagian 1: F. Aktivitas Interaktif</h2>
+          <ul class="list-disc list-inside space-y-1 text-stone-700">
+            <li><strong>Aktivitas 1 (Coret dan Hitung):</strong> Pilih soal pengurangan, klik kancing untuk mencoret/mengambilnya, lalu isi sisa kancing dan simpan ke tabel.</li>
+            <li><strong>Aktivitas 2 (Keluarga Bilangan):</strong> Gunakan 3 kartu bilangan (seperti 5, 8, dan 13) untuk menyusun 2 kalimat penjumlahan dan 2 kalimat pengurangan yang saling berhubungan.</li>
+          </ul>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border-2 border-amber-300">
+          <h2 class="font-display text-base font-bold text-[#C2410C] mb-1">📝 Bagian 2: G. Latihan Formatif</h2>
+          <ul class="list-disc list-inside space-y-1 text-stone-700">
+            <li>Kerjakan <strong>5 soal pilihan ganda</strong> secara mandiri untuk mengukur pemahamanmu.</li>
+            <li>Setiap jawaban langsung menampilkan penjelasan ramah dan skor akhir di halaman ringkasan.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- KONTEN UTAMA                                                          -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-7">
+
+    <!-- ******************************************************************* -->
+    <!-- BAGIAN 1: TAB "F. AKTIVITAS INTERAKTIF"                             -->
+    <!-- ******************************************************************* -->
+    <section id="viewAktivitas" aria-label="F. Aktivitas Interaktif" class="space-y-6">
+
+      <!-- Sub-Navigasi Cepat antara Aktivitas 1 dan Aktivitas 2 -->
+      <div class="bg-white rounded-3xl p-3 sm:p-4 border-2 border-[#F5B8A8] shadow-xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 px-1">
+          <span class="px-3 py-1 rounded-full bg-[#C84B31] text-white font-display font-bold text-xs sm:text-sm">
+            F. Aktivitas Interaktif
+          </span>
+          <span class="text-xs sm:text-sm font-bold text-stone-600">Pilih kegiatan belajar di bawah ini:</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button
+            id="subBtnAct1"
+            type="button"
+            onclick="setActivitySubView('all')"
+            class="btn-3d px-3.5 py-2 rounded-xl font-display font-bold text-xs sm:text-sm bg-[#F28F3B] text-white border-2 border-[#C2410C] shadow-[0_3px_0_0_#9A3412]"
+          >
+            Semua Aktivitas (1 & 2)
+          </button>
+          <button
+            id="subBtnAct2"
+            type="button"
+            onclick="scrollToActivity2()"
+            class="btn-3d px-3.5 py-2 rounded-xl font-display font-bold text-xs sm:text-sm bg-orange-50 hover:bg-orange-100 text-[#C84B31] border-2 border-orange-300 shadow-[0_3px_0_0_#FDBA74]"
+          >
+            Lompat ke Aktivitas 2 ↓
+          </button>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- AKTIVITAS 1: CORET DAN HITUNG                                     -->
+      <!-- ================================================================= -->
+      <article id="cardActivity1" class="bg-white rounded-3xl p-4 sm:p-6 border-2 border-[#F28F3B] shadow-sm space-y-5">
+        <!-- Judul Aktivitas 1 -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b-2 border-orange-100 pb-4">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-[#C84B31] font-extrabold text-xs mb-1">
+              <span>AKTIVITAS 1</span>
+              <span>•</span>
+              <span>16 Kancing (2 Baris)</span>
+            </div>
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-stone-800">
+              Coret dan Hitung
+            </h2>
+            <p class="text-xs sm:text-sm text-stone-600 mt-0.5">
+              Susun 16 kancing dalam dua baris, klik kancing untuk mencoret/mengambil sesuai soal, lalu tulis sisanya!
+            </p>
+          </div>
+
+          <!-- Pilihan Soal dari Tabel Modul + Soal Acak -->
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-stone-500 w-full sm:w-auto">Pilih Soal:</span>
+            <button
+              type="button"
+              data-sub-target="7"
+              onclick="selectAct1Problem(7)"
+              class="act1-problem-btn btn-3d px-3.5 py-2 rounded-xl font-display font-bold text-sm sm:text-base border-2 bg-[#C84B31] text-white border-[#9E3722] shadow-[0_3px_0_0_#7C2D12]"
+            >
+              16 − 7 =
+            </button>
+            <button
+              type="button"
+              data-sub-target="9"
+              onclick="selectAct1Problem(9)"
+              class="act1-problem-btn btn-3d px-3.5 py-2 rounded-xl font-display font-bold text-sm sm:text-base border-2 bg-white text-stone-800 hover:bg-orange-50 border-orange-300 shadow-[0_3px_0_0_#FDBA74]"
+            >
+              16 − 9 =
+            </button>
+            <button
+              type="button"
+              data-sub-target="12"
+              onclick="selectAct1Problem(12)"
+              class="act1-problem-btn btn-3d px-3.5 py-2 rounded-xl font-display font-bold text-sm sm:text-base border-2 bg-white text-stone-800 hover:bg-orange-50 border-orange-300 shadow-[0_3px_0_0_#FDBA74]"
+            >
+              16 − 12 =
+            </button>
+            <button
+              type="button"
+              onclick="selectRandomAct1Problem()"
+              class="btn-3d px-3.5 py-2 rounded-xl font-display font-bold text-sm sm:text-base border-2 bg-amber-400 hover:bg-amber-500 text-stone-900 border-amber-600 shadow-[0_3px_0_0_#B45309]"
+            >
+              🎲 Soal Acak (16 − ?)
+            </button>
+          </div>
+        </div>
+
+        <!-- Grid Area Kerja Aktivitas 1 -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- Kolom Kiri (7/12): Papan 16 Kancing (2 Baris x 8 Kolom) -->
+          <div class="lg:col-span-7 bg-[#FFFDF9] rounded-2xl p-4 sm:p-5 border-2 border-orange-200">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-[#C84B31]">Soal Aktif Sekarang</span>
+                <div id="act1ActivePrompt" class="font-display text-2xl sm:text-3xl font-bold text-stone-800">
+                  16 − 7 = <span class="text-[#F28F3B]">?</span>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onclick="resetAct1Buttons()"
+                class="btn-3d px-3.5 py-2 rounded-xl bg-white hover:bg-stone-100 text-stone-700 font-display font-bold text-xs sm:text-sm border-2 border-stone-300 shadow-[0_3px_0_0_#D6D3D1] flex items-center gap-1.5"
+              >
+                <span>🔄</span>
+                <span>Reset Kancing</span>
+              </button>
+            </div>
+
+            <!-- Petunjuk Aksi -->
+            <p class="text-xs sm:text-sm font-semibold text-stone-600 mb-3 bg-orange-50 border border-orange-200 rounded-xl px-3 py-2">
+              👆 Ketuk/klik <strong id="act1TargetTakeText" class="text-[#C84B31]">7 kancing</strong> di bawah ini untuk mencoret (mengambilnya). Klik lagi jika ingin membatalkan coretan.
+            </p>
+
+            <!-- Wadah 16 Kancing dalam 2 Baris Rapi (Baris 1: 8 kancing, Baris 2: 8 kancing) -->
+            <div class="bg-white rounded-2xl p-3 sm:p-4 border-2 border-dashed border-orange-300 space-y-3">
+              <div class="flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wider text-stone-400 px-1">
+                <span>Baris Atas (8 Kancing)</span>
+                <span>Total: 16 Kancing</span>
+              </div>
+              <div id="buttonsRow1" class="grid grid-cols-4 sm:grid-cols-8 gap-2.5 sm:gap-3 justify-items-center">
+                <!-- 8 kancing baris atas dirender via JS -->
+              </div>
+
+              <div class="border-t border-orange-100 pt-2 text-[11px] font-extrabold uppercase tracking-wider text-stone-400 px-1">
+                Baris Bawah (8 Kancing)
+              </div>
+              <div id="buttonsRow2" class="grid grid-cols-4 sm:grid-cols-8 gap-2.5 sm:gap-3 justify-items-center">
+                <!-- 8 kancing baris bawah dirender via JS -->
+              </div>
+            </div>
+
+            <!-- Penghitung Otomatis: Terambil vs Tersisa -->
+            <div class="mt-4 grid grid-cols-3 gap-2.5 text-center">
+              <div class="bg-white rounded-2xl p-2.5 border-2 border-stone-200">
+                <div class="text-[11px] font-extrabold uppercase text-stone-500">Semua Kancing</div>
+                <div class="font-display text-xl sm:text-2xl font-bold text-stone-800">16</div>
+              </div>
+              <div class="bg-rose-50 rounded-2xl p-2.5 border-2 border-rose-200">
+                <div class="text-[11px] font-extrabold uppercase text-[#C84B31]">Dicoret / Diambil</div>
+                <div id="act1CrossedCount" class="font-display text-xl sm:text-2xl font-bold text-[#C84B31]">0</div>
+              </div>
+              <div class="bg-emerald-50 rounded-2xl p-2.5 border-2 border-emerald-200">
+                <div class="text-[11px] font-extrabold uppercase text-emerald-700">Kancing Tersisa</div>
+                <div id="act1RemainingCount" class="font-display text-xl sm:text-2xl font-bold text-emerald-700">16</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan (5/12): Input Sisa & Tabel Hasil Modul -->
+          <div class="lg:col-span-5 space-y-4">
+            <!-- Kotak Jawaban Siswa -->
+            <div class="bg-orange-50/70 rounded-2xl p-4 border-2 border-orange-200">
+              <label for="act1AnswerInput" class="block font-display text-base sm:text-lg font-bold text-stone-800 mb-1">
+                Berapa kancing yang tersisa?
+              </label>
+              <p class="text-xs text-stone-600 mb-3">
+                Hitung kancing yang belum dicoret, lalu ketik angkanya di bawah ini:
+              </p>
+
+              <div class="flex items-center gap-2.5 mb-3">
+                <span id="act1EquationPrefix" class="font-display text-2xl sm:text-3xl font-bold text-[#C84B31] shrink-0">
+                  16 − 7 =
+                </span>
+                <input
+                  id="act1AnswerInput"
+                  type="number"
+                  min="0"
+                  max="16"
+                  inputmode="numeric"
+                  placeholder="?"
+                  class="w-24 sm:w-28 px-3 py-2.5 rounded-2xl border-2 border-[#F28F3B] focus:border-[#C84B31] focus:outline-none font-display text-2xl font-bold text-center text-stone-900 bg-white"
+                />
+              </div>
+
+              <!-- Umpan Balik Aktivitas 1 -->
+              <div id="act1FeedbackBox" class="hidden rounded-2xl p-3 text-xs sm:text-sm font-bold mb-3 border-2"></div>
+
+              <button
+                type="button"
+                onclick="checkAndSaveAct1()"
+                class="btn-3d w-full py-3 px-4 rounded-2xl bg-[#C84B31] hover:bg-[#9E3722] text-white font-display font-bold text-base border-2 border-[#7C2D12] shadow-[0_4px_0_0_#7C2D12] flex items-center justify-center gap-2"
+              >
+                <span>✅</span>
+                <span>Periksa & Simpan ke Tabel</span>
+              </button>
+            </div>
+
+            <!-- Tabel Hasil Sesuai Modul (Kalimat | Sisa) -->
+            <div class="bg-white rounded-2xl p-4 border-2 border-[#C84B31]">
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <h3 class="font-display text-base sm:text-lg font-bold text-stone-800">
+                  Tabel Hasil Pengurangan
+                </h3>
+                <button
+                  type="button"
+                  onclick="resetAct1Table()"
+                  class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-600 font-bold text-xs"
+                >
+                  Kosongkan
+                </button>
+              </div>
+
+              <div class="overflow-hidden rounded-xl border-2 border-[#C84B31]">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="bg-[#C84B31] text-white font-display text-sm sm:text-base">
+                      <th class="py-2 px-3.5 border-r border-[#F28F3B] w-3/5">Kalimat</th>
+                      <th class="py-2 px-3.5 text-center w-2/5">Sisa</th>
+                    </tr>
+                  </thead>
+                  <tbody id="act1TableBody" class="divide-y divide-orange-200 font-display text-base sm:text-lg font-bold text-stone-800">
+                    <!-- Diisi via JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ================================================================= -->
+      <!-- AKTIVITAS 2: KELUARGA BILANGAN                                    -->
+      <!-- ================================================================= -->
+      <article id="cardActivity2" class="bg-white rounded-3xl p-4 sm:p-6 border-2 border-[#C84B31] shadow-sm space-y-5">
+        <!-- Header Aktivitas 2 -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b-2 border-orange-100 pb-4">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FDECE6] text-[#C84B31] font-extrabold text-xs mb-1">
+              <span>AKTIVITAS 2</span>
+              <span>•</span>
+              <span>Hubungan Penjumlahan & Pengurangan</span>
+            </div>
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-stone-800">
+              Keluarga Bilangan
+            </h2>
+            <p class="text-xs sm:text-sm text-stone-600 mt-0.5">
+              Ambil tiga kartu bilangan, lalu susun <strong>2 kalimat penjumlahan</strong> dan <strong>2 kalimat pengurangan</strong> yang saling berhubungan!
+            </p>
+          </div>
+
+          <!-- Pilihan Set Kartu Bilangan -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              data-family="5,8,13"
+              onclick="setNumberFamily([5, 8, 13], this)"
+              class="family-set-btn btn-3d px-3.5 py-2 rounded-xl font-display font-bold text-xs sm:text-sm border-2 bg-[#C84B31] text-white border-[#9E3722] shadow-[0_3px_0_0_#7C2D12]"
+            >
+              Kartu Modul: 5, 8, 13
+            </button>
+            <button
+              type="button"
+              data-family="4,7,11"
+              onclick="setNumberFamily([4, 7, 11], this)"
+              class="family-set-btn btn-3d px-3.5 py-2 rounded-xl font-display font-bold text-xs sm:text-sm border-2 bg-white text-stone-800 hover:bg-orange-50 border-orange-300 shadow-[0_3px_0_0_#FDBA74]"
+            >
+              Latihan: 4, 7, 11
+            </button>
+            <button
+              type="button"
+              data-family="6,9,15"
+              onclick="setNumberFamily([6, 9, 15], this)"
+              class="family-set-btn btn-3d px-3.5 py-2 rounded-xl font-display font-bold text-xs sm:text-sm border-2 bg-white text-stone-800 hover:bg-orange-50 border-orange-300 shadow-[0_3px_0_0_#FDBA74]"
+            >
+              Latihan: 6, 9, 15
+            </button>
+            <button
+              type="button"
+              onclick="setRandomNumberFamily()"
+              class="btn-3d px-3.5 py-2 rounded-xl font-display font-bold text-xs sm:text-sm border-2 bg-amber-400 hover:bg-amber-500 text-stone-900 border-amber-600 shadow-[0_3px_0_0_#B45309]"
+            >
+              🔀 Acak Kartu
+            </button>
+          </div>
+        </div>
+
+        <!-- 3 Kartu Bilangan Besar Bergaya Kartu Permainan -->
+        <div class="bg-[#FFFDF9] rounded-2xl p-4 sm:p-5 border-2 border-orange-200 flex flex-col items-center">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-[#C84B31] mb-3 text-center">
+            Tiga Kartu Bilangan Aktif (Ketuk kartu untuk mengisi kotak kalimat yang sedang dipilih)
+          </div>
+
+          <div id="familyCardsContainer" class="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
+            <!-- 3 Kartu besar dirender via JS -->
+          </div>
+
+          <p class="mt-3 text-xs text-stone-500 font-semibold text-center">
+            💡 Tip: Ketuk salah satu kotak kosong <span class="inline-block px-2 py-0.5 bg-white border border-orange-300 rounded font-bold text-stone-700">[ ? ]</span> pada tabel di bawah, lalu ketuk kartu bilangan di atas (atau pilih langsung dari kotak).
+          </p>
+        </div>
+
+        <!-- Dua Tabel Berdampingan: Penjumlahan (Kiri) & Pengurangan (Kanan) -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Tabel Penjumlahan (2 Baris) -->
+          <div class="rounded-2xl border-2 border-[#C84B31] overflow-hidden bg-white">
+            <div class="bg-[#C84B31] text-white px-4 py-2.5 font-display font-bold text-base sm:text-lg flex items-center justify-between">
+              <span>➕ Penjumlahan (2 Kalimat Berbeda)</span>
+              <span class="text-xs font-sans bg-white/20 px-2.5 py-0.5 rounded-full">Bagian + Bagian = Semua</span>
+            </div>
+
+            <div class="divide-y divide-orange-200">
+              <!-- Baris Penjumlahan 1 -->
+              <div id="addRow0" class="p-3.5 sm:p-4 bg-white flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 sm:gap-2.5">
+                  <button type="button" id="slot-add-0-0" onclick="selectFamilySlot('add', 0, 0)" class="family-slot w-14 h-12 sm:w-16 sm:h-14 rounded-xl border-2 border-orange-300 bg-orange-50/50 font-display text-xl sm:text-2xl font-bold text-stone-800 flex items-center justify-center">?</button>
+                  <span class="font-display text-2xl font-bold text-[#C84B31]">+</span>
+                  <button type="button" id="slot-add-0-1" onclick="selectFamilySlot('add', 0, 1)" class="family-slot w-14 h-12 sm:w-16 sm:h-14 rounded-xl border-2 border-orange-300 bg-orange-50/50 font-display text-xl sm:text-2xl font-bold text-stone-800 flex items-center justify-center">?</button>
+                  <span class="font-display text-2xl font-bold text-stone-700">=</span>
+                  <button type="button" id="slot-add-0-2" onclick="selectFamilySlot('add', 0, 2)" class="family-slot w-14 h-12 sm:w-16 sm:h-14 rounded-xl border-2 border-orange-300 bg-orange-50/50 font-display text-xl sm:text-2xl font-bold text-stone-800 flex items-center justify-center">?</button>
+                </div>
+                <span id="badge-add-0" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-stone-100 text-stone-500">Baris 1</span>
+              </div>
+
+              <!-- Baris Penjumlahan 2 -->
+              <div id="addRow1" class="p-3.5 sm:p-4 bg-orange-50/40 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 sm:gap-2.5">
+                  <button type="button" id="slot-add-1-0" onclick="selectFamilySlot('add', 1, 0)" class="family-slot w-14 h-12 sm:w-16 sm:h-14 rounded-xl border-2 border-orange-300 bg-white font-display text-xl sm:text-2xl font-bold text-stone-800 flex items-center justify-center">?</button>
+                  <span class="font-display text-2xl font-bold text-[#C84B31]">+</span>
+                  <button type="button" id="slot-add-1-1" onclick="selectFamilySlot('add', 1, 1)" class="family-slot w-14 h-12 sm:w-16 sm:h-14 rounded-xl border-2 border-orange-300 bg-white font-display text-xl sm:text-2xl font-bold text-stone-800 flex items-center justify-center">?</button>
+                  <span class="font-display text-2xl font-bold text-stone-700">=</span>
+                  <button type="button" id="slot-add-1-2" onclick="selectFamilySlot('add', 1, 2)" class="family-slot w-14 h-12 sm:w-16 sm:h-14 rounded-xl border-2 border-orange-300 bg-white font-display text-xl sm:text-2xl font-bold text-stone-800 flex items-center justify-center">?</button>
+                </div>
+                <span id="badge-add-1" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-stone-100 text-stone-500">Baris 2</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabel Pengurangan (2 Baris) -->
+          <div class="rounded-2xl border-2 border-[#C84B31] overflow-hidden bg-white">
+            <div class="bg-[#C84B31] text-white px-4 py-2.5 font-display font-bold text-base sm:text-lg flex items-center justify-between">
+              <span>➖ Pengurangan (2 Kalimat Berbeda)</span>
+              <span class="text-xs font-sans bg-white/20 px-2.5 py-0.5 rounded-full">Semua − Bagian = Bagian</span>
+            </div>
+
+            <div class="divide-y divide-orange-200">
+              <!-- Baris Pengurangan 1 -->
+              <div id="subRow0" class="p-3.5 sm:p-4 bg-white flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 sm:gap-2.5">
+                  <button type="button" id="slot-sub-0-0" onclick="selectFamilySlot('sub', 0, 0)" class="family-slot w-14 h-12 sm:w-16 sm:h-14 rounded-xl border-2 border-orange-300 bg-orange-50/50 font-display text-xl sm:text-2xl font-bold text-stone-800 flex items-center justify-center">?</button>
+                  <span class="font-display text-2xl font-bold text-[#C84B31]">−</span>
+                  <button type="button" id="slot-sub-0-1" onclick="selectFamilySlot('sub', 0, 1)" class="family-slot w-14 h-12 sm:w-16 sm:h-14 rounded-xl border-2 border-orange-300 bg-orange-50/50 font-display text-xl sm:text-2xl font-bold text-stone-800 flex items-center justify-center">?</button>
+                  <span class="font-display text-2xl font-bold text-stone-700">=</span>
+                  <button type="button" id="slot-sub-0-2" onclick="selectFamilySlot('sub', 0, 2)" class="family-slot w-14 h-12 sm:w-16 sm:h-14 rounded-xl border-2 border-orange-300 bg-orange-50/50 font-display text-xl sm:text-2xl font-bold text-stone-800 flex items-center justify-center">?</button>
+                </div>
+                <span id="badge-sub-0" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-stone-100 text-stone-500">Baris 1</span>
+              </div>
+
+              <!-- Baris Pengurangan 2 -->
+              <div id="subRow1" class="p-3.5 sm:p-4 bg-orange-50/40 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 sm:gap-2.5">
+                  <button type="button" id="slot-sub-1-0" onclick="selectFamilySlot('sub', 1, 0)" class="family-slot w-14 h-12 sm:w-16 sm:h-14 rounded-xl border-2 border-orange-300 bg-white font-display text-xl sm:text-2xl font-bold text-stone-800 flex items-center justify-center">?</button>
+                  <span class="font-display text-2xl font-bold text-[#C84B31]">−</span>
+                  <button type="button" id="slot-sub-1-1" onclick="selectFamilySlot('sub', 1, 1)" class="family-slot w-14 h-12 sm:w-16 sm:h-14 rounded-xl border-2 border-orange-300 bg-white font-display text-xl sm:text-2xl font-bold text-stone-800 flex items-center justify-center">?</button>
+                  <span class="font-display text-2xl font-bold text-stone-700">=</span>
+                  <button type="button" id="slot-sub-1-2" onclick="selectFamilySlot('sub', 1, 2)" class="family-slot w-14 h-12 sm:w-16 sm:h-14 rounded-xl border-2 border-orange-300 bg-white font-display text-xl sm:text-2xl font-bold text-stone-800 flex items-center justify-center">?</button>
+                </div>
+                <span id="badge-sub-1" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-stone-100 text-stone-500">Baris 2</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Umpan Balik & Tombol Aksi Aktivitas 2 -->
+        <div id="act2FeedbackBox" class="hidden rounded-2xl p-3.5 text-xs sm:text-sm font-bold border-2"></div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3">
+          <button
+            type="button"
+            onclick="resetAct2Slots()"
+            class="btn-3d px-5 py-3 rounded-2xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-display font-bold text-base border-2 border-stone-300 shadow-[0_3px_0_0_#D6D3D1]"
+          >
+            🔄 Kosongkan Kotak
+          </button>
+          <button
+            type="button"
+            onclick="validateNumberFamily()"
+            class="btn-3d px-6 py-3 rounded-2xl bg-[#C84B31] hover:bg-[#9E3722] text-white font-display font-bold text-base border-2 border-[#7C2D12] shadow-[0_4px_0_0_#7C2D12] flex items-center justify-center gap-2"
+          >
+            <span>🌟</span>
+            <span>Periksa Keluarga Bilangan</span>
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ******************************************************************* -->
+    <!-- BAGIAN 2: TAB "G. LATIHAN FORMATIF" (TERPISAH SECARA TEGAS)          -->
+    <!-- ******************************************************************* -->
+    <section id="viewFormatif" aria-label="G. Latihan Formatif" class="hidden space-y-6">
+
+      <!-- Header Bagian Latihan Formatif -->
+      <div class="bg-white rounded-3xl p-4 sm:p-6 border-2 border-[#C84B31] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C84B31] text-white font-display font-bold text-xs sm:text-sm mb-1.5">
+            <span>G. Latihan Formatif</span>
+            <span>•</span>
+            <span>Evaluasi Mandiri (Halaman 30)</span>
+          </div>
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-stone-800">
+            Pilihlah Jawaban yang Paling Tepat!
+          </h2>
+          <p class="text-xs sm:text-sm text-stone-600">
+            Kerjakan 5 soal di bawah ini secara mandiri. Kamu dapat berpindah nomor atau melihat skor akhir setelah selesai.
+          </p>
+        </div>
+
+        <!-- Skor & Progres Real-time -->
+        <div class="flex items-center gap-3 shrink-0 bg-orange-50 px-4 py-3 rounded-2xl border-2 border-orange-200">
+          <div class="text-center">
+            <div class="text-[11px] font-extrabold uppercase text-stone-500">Terjawab</div>
+            <div id="quizAnsweredProgress" class="font-display text-xl font-bold text-[#C84B31]">0 / 5</div>
+          </div>
+          <div class="w-px h-8 bg-orange-200"></div>
+          <div class="text-center">
+            <div class="text-[11px] font-extrabold uppercase text-stone-500">Skor</div>
+            <div id="quizLiveScore" class="font-display text-xl font-bold text-emerald-700">0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Indikator Nomor Soal (1 - 5) -->
+      <div class="bg-white rounded-2xl p-3 sm:p-4 border-2 border-orange-200 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2 flex-wrap" role="tablist" aria-label="Nomor Soal Latihan Formatif">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-stone-500 mr-1">Nomor Soal:</span>
+          <div id="quizNumberPills" class="flex items-center gap-2">
+            <!-- Pill nomor 1-5 dirender via JS -->
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onclick="resetQuiz()"
+          class="btn-3d px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-display font-bold text-xs sm:text-sm border-2 border-stone-300 shadow-[0_3px_0_0_#D6D3D1]"
+        >
+          🔄 Ulangi Latihan
+        </button>
+      </div>
+
+      <!-- Kartu Soal Aktif -->
+      <div id="quizActiveCard" class="bg-white rounded-3xl p-5 sm:p-7 border-2 border-[#F28F3B] shadow-sm space-y-5">
+        <div class="flex items-center justify-between gap-2">
+          <span id="quizQuestionBadge" class="px-3.5 py-1 rounded-full bg-orange-100 text-[#C84B31] font-display font-bold text-sm">
+            Soal 1 dari 5
+          </span>
+          <span id="quizQuestionStatusTag" class="text-xs font-extrabold px-3 py-1 rounded-full bg-stone-100 text-stone-500">
+            Belum dijawab
+          </span>
+        </div>
+
+        <!-- Teks Pertanyaan -->
+        <div id="quizQuestionText" class="font-display text-xl sm:text-2xl font-bold text-stone-800 leading-snug bg-[#FFFDF9] p-4 sm:p-5 rounded-2xl border-2 border-orange-100">
+          1. 14 − 6 = ....
+        </div>
+
+        <!-- Pilihan Jawaban A, B, C, D -->
+        <div id="quizOptionsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <!-- Opsi dirender via JS -->
+        </div>
+
+        <!-- Penjelasan Singkat Setelah Menjawab -->
+        <div id="quizExplanationBox" class="hidden rounded-2xl p-4 border-2 text-xs sm:text-sm font-bold leading-relaxed"></div>
+
+        <!-- Navigasi Sebelumnya / Berikutnya / Lihat Nilai Akhir -->
+        <div class="pt-3 border-t-2 border-orange-100 flex items-center justify-between gap-3">
+          <button
+            id="btnQuizPrev"
+            type="button"
+            onclick="navigateQuiz(-1)"
+            class="btn-3d px-4 sm:px-5 py-3 rounded-2xl bg-stone-100 hover:bg-stone-200 disabled:opacity-40 text-stone-800 font-display font-bold text-sm sm:text-base border-2 border-stone-300 shadow-[0_3px_0_0_#D6D3D1]"
+          >
+            ← Sebelumnya
+          </button>
+
+          <button
+            id="btnQuizNext"
+            type="button"
+            onclick="navigateQuiz(1)"
+            class="btn-3d px-5 sm:px-6 py-3 rounded-2xl bg-[#C84B31] hover:bg-[#9E3722] text-white font-display font-bold text-sm sm:text-base border-2 border-[#7C2D12] shadow-[0_4px_0_0_#7C2D12]"
+          >
+            Soal Berikutnya →
+          </button>
+        </div>
+      </div>
+
+      <!-- Layar Ringkasan Nilai Akhir -->
+      <div id="quizSummaryCard" class="hidden bg-white rounded-3xl p-6 sm:p-8 border-4 border-emerald-400 shadow-md text-center space-y-5">
+        <div class="w-20 h-20 mx-auto rounded-3xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-4xl border-2 border-emerald-300 animate-bounce-soft">
+          🏆
+        </div>
+        <div>
+          <span class="px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-xs uppercase tracking-wider">
+            Hasil Latihan Formatif
+          </span>
+          <h3 class="font-display text-2xl sm:text-3xl font-bold text-stone-800 mt-2">
+            Selamat, Kamu Telah Menyelesaikan Latihan!
+          </h3>
+          <p id="quizFinalPredicate" class="text-sm sm:text-base font-bold text-emerald-700 mt-1">
+            Luar biasa! Pemahamanmu tentang pengurangan dan keluarga bilangan sangat baik.
+          </p>
+        </div>
+
+        <!-- Kotak Skor Besar -->
+        <div class="max-w-md mx-auto grid grid-cols-3 gap-3 bg-[#FFFDF9] p-4 rounded-2xl border-2 border-orange-200">
+          <div>
+            <div class="text-xs font-extrabold text-stone-500">Benar</div>
+            <div id="summaryCorrectCount" class="font-display text-2xl sm:text-3xl font-bold text-emerald-600">5</div>
+          </div>
+          <div class="border-x border-orange-200">
+            <div class="text-xs font-extrabold text-stone-500">Salah</div>
+            <div id="summaryWrongCount" class="font-display text-2xl sm:text-3xl font-bold text-[#C84B31]">0</div>
+          </div>
+          <div>
+            <div class="text-xs font-extrabold text-stone-500">Nilai Akhir</div>
+            <div id="summaryFinalScore" class="font-display text-2xl sm:text-3xl font-bold text-stone-800">100</div>
+          </div>
+        </div>
+
+        <!-- Rincian Per Nomor -->
+        <div id="summaryReviewList" class="max-w-2xl mx-auto text-left space-y-2.5">
+          <!-- Ringkasan soal 1-5 dirender via JS -->
+        </div>
+
+        <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+          <button
+            type="button"
+            onclick="resetQuiz()"
+            class="btn-3d px-6 py-3.5 rounded-2xl bg-[#C84B31] hover:bg-[#9E3722] text-white font-display font-bold text-base border-2 border-[#7C2D12] shadow-[0_4px_0_0_#7C2D12]"
+          >
+            🔄 Ulangi Latihan
+          </button>
+          <button
+            type="button"
+            onclick="switchMainTab('aktivitas')"
+            class="btn-3d px-6 py-3.5 rounded-2xl bg-orange-100 hover:bg-orange-200 text-[#C84B31] font-display font-bold text-base border-2 border-orange-300 shadow-[0_4px_0_0_#FDBA74]"
+          >
+            🎯 Kembali ke Aktivitas Interaktif
+          </button>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full bg-white border-t-2 border-orange-200 py-4 px-4 text-center text-xs sm:text-sm text-stone-600">
+    E-Modul Aljabar Kelas 1 SD/MI • Halaman 29–30 (Aktivitas Interaktif & Latihan Formatif)
+  </footer>
+
+  <script>
+    /* =========================================================================
+       1. NAVIGASI TAB UTAMA & PETUNJUK
+       ========================================================================= */
+    function switchMainTab(tabName) {
+      const viewAct = document.getElementById('viewAktivitas');
+      const viewQuiz = document.getElementById('viewFormatif');
+      const btnAct = document.getElementById('mainTabAct');
+      const btnQuiz = document.getElementById('mainTabQuiz');
+
+      if (tabName === 'aktivitas') {
+        viewAct.classList.remove('hidden');
+        viewQuiz.classList.add('hidden');
+
+        btnAct.className = 'btn-3d px-3 sm:px-5 py-3 rounded-2xl font-display font-bold text-sm sm:text-base text-left sm:text-center border-2 transition-all bg-[#C84B31] text-white border-[#9E3722] shadow-[0_4px_0_0_#7C2D12]';
+        btnQuiz.className = 'btn-3d px-3 sm:px-5 py-3 rounded-2xl font-display font-bold text-sm sm:text-base text-left sm:text-center border-2 transition-all bg-white text-stone-700 hover:bg-orange-50 border-[#F28F3B] shadow-[0_4px_0_0_#FDBA74]';
+      } else {
+        viewAct.classList.add('hidden');
+        viewQuiz.classList.remove('hidden');
+
+        btnQuiz.className = 'btn-3d px-3 sm:px-5 py-3 rounded-2xl font-display font-bold text-sm sm:text-base text-left sm:text-center border-2 transition-all bg-[#C84B31] text-white border-[#9E3722] shadow-[0_4px_0_0_#7C2D12]';
+        btnAct.className = 'btn-3d px-3 sm:px-5 py-3 rounded-2xl font-display font-bold text-sm sm:text-base text-left sm:text-center border-2 transition-all bg-white text-stone-700 hover:bg-orange-50 border-[#F28F3B] shadow-[0_4px_0_0_#FDBA74]';
+        renderQuiz();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleGuide() {
+      const drawer = document.getElementById('guideDrawer');
+      const btn = document.getElementById('btnGuideToggle');
+      const willOpen = drawer.classList.contains('hidden');
+      drawer.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', String(willOpen));
+    }
+
+    function setActivitySubView() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function scrollToActivity2() {
+      const el = document.getElementById('cardActivity2');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    /* =========================================================================
+       2. AKTIVITAS 1: CORET DAN HITUNG (16 KANCING 2 BARIS)
+       ========================================================================= */
+    const BUTTON_PALETTE = [
+      'bg-[#C84B31] border-[#9E3722]',
+      'bg-[#F28F3B] border-[#C2410C]',
+      'bg-amber-400 border-amber-600',
+      'bg-teal-500 border-teal-700'
+    ];
+
+    const stateAct1 = {
+      subtractAmount: 7,
+      crossed: Array(16).fill(false),
+      tableRows: [
+        { sentence: '16 − 7 =', remainder: null },
+        { sentence: '16 − 9 =', remainder: null },
+        { sentence: '16 − 12 =', remainder: null }
+      ]
+    };
+
+    function selectAct1Problem(amount) {
+      stateAct1.subtractAmount = amount;
+      stateAct1.crossed = Array(16).fill(false);
+
+      // Update gaya tombol pilihan soal
+      document.querySelectorAll('.act1-problem-btn').forEach(btn => {
+        const val = Number(btn.getAttribute('data-sub-target'));
+        if (val === amount) {
+          btn.className = 'act1-problem-btn btn-3d px-3.5 py-2 rounded-xl font-display font-bold text-sm sm:text-base border-2 bg-[#C84B31] text-white border-[#9E3722] shadow-[0_3px_0_0_#7C2D12]';
+        } else {
+          btn.className = 'act1-problem-btn btn-3d px-3.5 py-2 rounded-xl font-display font-bold text-sm sm:text-base border-2 bg-white text-stone-800 hover:bg-orange-50 border-orange-300 shadow-[0_3px_0_0_#FDBA74]';
+        }
+      });
+
+      document.getElementById('act1AnswerInput').value = '';
+      hideAct1Feedback();
+      renderAct1();
+    }
+
+    function selectRandomAct1Problem() {
+      const candidates = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].filter(n => n !== stateAct1.subtractAmount);
+      const picked = candidates[Math.floor(Math.random() * candidates.length)];
+      selectAct1Problem(picked);
+    }
+
+    function toggleButtonCross(index) {
+      stateAct1.crossed[index] = !stateAct1.crossed[index];
+      hideAct1Feedback();
+      renderAct1();
+    }
+
+    function resetAct1Buttons() {
+      stateAct1.crossed = Array(16).fill(false);
+      document.getElementById('act1AnswerInput').value = '';
+      hideAct1Feedback();
+      renderAct1();
+    }
+
+    function showAct1Feedback(type, text) {
+      const box = document.getElementById('act1FeedbackBox');
+      box.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'border-emerald-400', 'bg-rose-50', 'text-rose-900', 'border-rose-300', 'bg-amber-50', 'text-amber-900', 'border-amber-300');
+      if (type === 'success') {
+        box.classList.add('bg-emerald-50', 'text-emerald-900', 'border-emerald-400');
+      } else if (type === 'error') {
+        box.classList.add('bg-rose-50', 'text-rose-900', 'border-rose-300');
+      } else {
+        box.classList.add('bg-amber-50', 'text-amber-900', 'border-amber-300');
+      }
+      box.textContent = text;
+    }
+
+    function hideAct1Feedback() {
+      const box = document.getElementById('act1FeedbackBox');
+      box.classList.add('hidden');
+      box.textContent = '';
+    }
+
+    function checkAndSaveAct1() {
+      const targetTake = stateAct1.subtractAmount;
+      const expectedRemainder = 16 - targetTake;
+      const crossedCount = stateAct1.crossed.filter(Boolean).length;
+      const rawAns = document.getElementById('act1AnswerInput').value.trim();
+
+      if (crossedCount !== targetTake) {
+        showAct1Feedback(
+          'warning',
+          `Kamu baru mencoret ${crossedCount} kancing. Coret tepat ${targetTake} kancing sesuai soal "16 − ${targetTake}" ya!`
+        );
+        return;
+      }
+
+      if (rawAns === '') {
+        showAct1Feedback(
+          'warning',
+          `Bagus, ${targetTake} kancing sudah dicoret! Sekarang hitung kancing yang tersisa dan ketik jawabannya di kotak.`
+        );
+        return;
+      }
+
+      const numericAns = Number(rawAns);
+      if (numericAns !== expectedRemainder) {
+        showAct1Feedback(
+          'error',
+          `Belum tepat. Coba hitung lagi kancing yang tidak dicoret dari 16 − ${targetTake} ya!`
+        );
+        return;
+      }
+
+      // Simpan ke tabel hasil (cari baris yang cocok atau tambahkan baris baru jika soal acak)
+      const labelPrefix = `16 − ${targetTake} =`;
+      const existingIdx = stateAct1.tableRows.findIndex(r => r.sentence.startsWith(labelPrefix));
+      const fullSentence = `16 − ${targetTake} = ${expectedRemainder}`;
+
+      if (existingIdx !== -1) {
+        stateAct1.tableRows[existingIdx] = { sentence: fullSentence, remainder: expectedRemainder };
+      } else {
+        stateAct1.tableRows.push({ sentence: fullSentence, remainder: expectedRemainder });
+      }
+
+      renderAct1Table();
+      showAct1Feedback(
+        'success',
+        'Hebat! Kamu berhasil mengambil dan menghitung sisa dengan benar serta menulis kalimat lengkap.'
+      );
+    }
+
+    function resetAct1Table() {
+      stateAct1.tableRows = [
+        { sentence: '16 − 7 =', remainder: null },
+        { sentence: '16 − 9 =', remainder: null },
+        { sentence: '16 − 12 =', remainder: null }
+      ];
+      renderAct1Table();
+      hideAct1Feedback();
+    }
+
+    function createSewingButtonEl(index) {
+      const isCrossed = stateAct1.crossed[index];
+      const colorClass = BUTTON_PALETTE[index % BUTTON_PALETTE.length];
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.onclick = () => toggleButtonCross(index);
+      btn.setAttribute('aria-pressed', String(isCrossed));
+      btn.setAttribute('aria-label', `Kancing nomor ${index + 1}${isCrossed ? ' sudah dicoret' : ''}`);
+      btn.className = `sewing-button relative w-12 h-12 sm:w-14 sm:h-14 rounded-full border-4 ${colorClass} flex items-center justify-center focus:outline-none focus:ring-4 focus:ring-orange-300 ${isCrossed ? 'crossed' : ''}`;
+
+      // Lingkaran dalam & 4 lubang kancing
+      btn.innerHTML = `
+        <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-full border-2 border-white/50 grid grid-cols-2 gap-1 p-1.5 place-items-center">
+          <span class="w-1.5 h-1.5 rounded-full bg-stone-800/65"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-stone-800/65"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-stone-800/65"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-stone-800/65"></span>
+        </span>
+      `;
+
+      // Tanda silang merah animasi jika kancing dicoret
+      if (isCrossed) {
+        const crossOverlay = document.createElement('span');
+        crossOverlay.className = 'animate-cross absolute inset-0 flex items-center justify-center pointer-events-none';
+        crossOverlay.innerHTML = `
+          <svg viewBox="0 0 40 40" class="w-11 h-11 drop-shadow">
+            <line x1="8" y1="8" x2="32" y2="32" stroke="#DC2626" stroke-width="5.5" stroke-linecap="round" />
+            <line x1="32" y1="8" x2="8" y2="32" stroke="#DC2626" stroke-width="5.5" stroke-linecap="round" />
+          </svg>
+        `;
+        btn.appendChild(crossOverlay);
+      }
+
+      return btn;
+    }
+
+    function renderAct1Table() {
+      const tbody = document.getElementById('act1TableBody');
+      tbody.innerHTML = '';
+
+      stateAct1.tableRows.forEach((row, idx) => {
+        const tr = document.createElement('tr');
+        tr.className = idx % 2 === 1 ? 'bg-orange-50/60' : 'bg-white';
+
+        const tdSentence = document.createElement('td');
+        tdSentence.className = 'py-2.5 px-3.5 border-r border-orange-200';
+        tdSentence.textContent = row.sentence;
+
+        const tdRemainder = document.createElement('td');
+        tdRemainder.className = 'py-2.5 px-3.5 text-center';
+        if (row.remainder !== null) {
+          tdRemainder.innerHTML = `<span class="inline-block px-3 py-0.5 rounded-full bg-emerald-100 text-emerald-800">${row.remainder}</span>`;
+        } else {
+          tdRemainder.textContent = '.......';
+        }
+
+        tr.appendChild(tdSentence);
+        tr.appendChild(tdRemainder);
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderAct1() {
+      const target = stateAct1.subtractAmount;
+      const crossedCount = stateAct1.crossed.filter(Boolean).length;
+      const remainingCount = 16 - crossedCount;
+
+      document.getElementById('act1ActivePrompt').innerHTML = `16 − ${target} = <span class="text-[#F28F3B]">?</span>`;
+      document.getElementById('act1TargetTakeText').textContent = `${target} kancing`;
+      document.getElementById('act1EquationPrefix').textContent = `16 − ${target} =`;
+      document.getElementById('act1CrossedCount').textContent = String(crossedCount);
+      document.getElementById('act1RemainingCount').textContent = String(remainingCount);
+
+      const row1 = document.getElementById('buttonsRow1');
+      const row2 = document.getElementById('buttonsRow2');
+      row1.innerHTML = '';
+      row2.innerHTML = '';
+
+      for (let i = 0; i < 8; i++) row1.appendChild(createSewingButtonEl(i));
+      for (let i = 8; i < 16; i++) row2.appendChild(createSewingButtonEl(i));
+    }
+
+    /* =========================================================================
+       3. AKTIVITAS 2: KELUARGA BILANGAN
+       ========================================================================= */
+    const stateAct2 = {
+      cards: [5, 8, 13],
+      activeSlot: { type: 'add', row: 0, col: 0 }, // slot yang aktif diklik
+      slots: {
+        add: [
+          [null, null, null],
+          [null, null, null]
+        ],
+        sub: [
+          [null, null, null],
+          [null, null, null]
+        ]
+      }
+    };
+
+    function setNumberFamily(numbers, clickedBtn = null) {
+      stateAct2.cards = [...numbers];
+      stateAct2.slots = {
+        add: [
+          [null, null, null],
+          [null, null, null]
+        ],
+        sub: [
+          [null, null, null],
+          [null, null, null]
+        ]
+      };
+      stateAct2.activeSlot = { type: 'add', row: 0, col: 0 };
+
+      document.querySelectorAll('.family-set-btn').forEach(btn => {
+        btn.className = 'family-set-btn btn-3d px-3.5 py-2 rounded-xl font-display font-bold text-xs sm:text-sm border-2 bg-white text-stone-800 hover:bg-orange-50 border-orange-300 shadow-[0_3px_0_0_#FDBA74]';
+      });
+      if (clickedBtn) {
+        clickedBtn.className = 'family-set-btn btn-3d px-3.5 py-2 rounded-xl font-display font-bold text-xs sm:text-sm border-2 bg-[#C84B31] text-white border-[#9E3722] shadow-[0_3px_0_0_#7C2D12]';
+      }
+
+      clearAct2RowBadges();
+      hideAct2Feedback();
+      renderAct2();
+    }
+
+    function setRandomNumberFamily() {
+      const part1 = Math.floor(Math.random() * 7) + 2; // 2..8
+      let part2 = Math.floor(Math.random() * 7) + 3;   // 3..9
+      if (part1 === part2) part2 += 1;
+      const whole = part1 + part2;
+      setNumberFamily([part1, part2, whole], null);
+    }
+
+    function selectFamilySlot(type, row, col) {
+      stateAct2.activeSlot = { type, row, col };
+      renderAct2();
+    }
+
+    function applyCardToActiveSlot(cardNumber) {
+      const { type, row, col } = stateAct2.activeSlot;
+      stateAct2.slots[type][row][col] = cardNumber;
+
+      // Pindahkan fokus otomatis ke slot kosong berikutnya agar anak mudah mengisi
+      const order = [
+        { type: 'add', row: 0, col: 0 },
+        { type: 'add', row: 0, col: 1 },
+        { type: 'add', row: 0, col: 2 },
+        { type: 'add', row: 1, col: 0 },
+        { type: 'add', row: 1, col: 1 },
+        { type: 'add', row: 1, col: 2 },
+        { type: 'sub', row: 0, col: 0 },
+        { type: 'sub', row: 0, col: 1 },
+        { type: 'sub', row: 0, col: 2 },
+        { type: 'sub', row: 1, col: 0 },
+        { type: 'sub', row: 1, col: 1 },
+        { type: 'sub', row: 1, col: 2 }
+      ];
+
+      const currentIdx = order.findIndex(s => s.type === type && s.row === row && s.col === col);
+      for (let step = 1; step <= order.length; step++) {
+        const next = order[(currentIdx + step) % order.length];
+        if (stateAct2.slots[next.type][next.row][next.col] === null) {
+          stateAct2.activeSlot = next;
+          break;
+        }
+      }
+
+      hideAct2Feedback();
+      renderAct2();
+    }
+
+    function resetAct2Slots() {
+      stateAct2.slots = {
+        add: [
+          [null, null, null],
+          [null, null, null]
+        ],
+        sub: [
+          [null, null, null],
+          [null, null, null]
+        ]
+      };
+      stateAct2.activeSlot = { type: 'add', row: 0, col: 0 };
+      clearAct2RowBadges();
+      hideAct2Feedback();
+      renderAct2();
+    }
+
+    function clearAct2RowBadges() {
+      ['add-0', 'add-1', 'sub-0', 'sub-1'].forEach((key, idx) => {
+        const badge = document.getElementById(`badge-${key}`);
+        badge.className = 'text-xs font-extrabold px-2.5 py-1 rounded-full bg-stone-100 text-stone-500';
+        badge.textContent = idx % 2 === 0 ? 'Baris 1' : 'Baris 2';
+      });
+    }
+
+    function setRowBadge(key, isValid, labelText) {
+      const badge = document.getElementById(`badge-${key}`);
+      badge.className = isValid
+        ? 'text-xs font-extrabold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300'
+        : 'text-xs font-extrabold px-2.5 py-1 rounded-full bg-rose-100 text-[#C84B31] border border-rose-300';
+      badge.textContent = labelText;
+    }
+
+    function showAct2Feedback(type, message) {
+      const box = document.getElementById('act2FeedbackBox');
+      box.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'border-emerald-400', 'bg-rose-50', 'text-rose-900', 'border-rose-300');
+      if (type === 'success') {
+        box.classList.add('bg-emerald-50', 'text-emerald-900', 'border-emerald-400');
+      } else {
+        box.classList.add('bg-rose-50', 'text-rose-900', 'border-rose-300');
+      }
+      box.textContent = message;
+    }
+
+    function hideAct2Feedback() {
+      const box = document.getElementById('act2FeedbackBox');
+      box.classList.add('hidden');
+      box.textContent = '';
+    }
+
+    function usesExactFamilyNumbers(triple, familySorted) {
+      if (triple.some(v => v === null)) return false;
+      const sortedTriple = [...triple].sort((a, b) => a - b);
+      return (
+        sortedTriple[0] === familySorted[0] &&
+        sortedTriple[1] === familySorted[1] &&
+        sortedTriple[2] === familySorted[2]
+      );
+    }
+
+    function validateNumberFamily() {
+      const familySorted = [...stateAct2.cards].sort((a, b) => a - b);
+      const add0 = stateAct2.slots.add[0];
+      const add1 = stateAct2.slots.add[1];
+      const sub0 = stateAct2.slots.sub[0];
+      const sub1 = stateAct2.slots.sub[1];
+
+      // Cek apakah semua kotak sudah terisi
+      const allFilled = [...add0, ...add1, ...sub0, ...sub1].every(v => v !== null);
+      if (!allFilled) {
+        showAct2Feedback('error', 'Lengkapi semua kotak kosong pada tabel Penjumlahan dan Pengurangan terlebih dahulu ya!');
+        return;
+      }
+
+      // Validasi Penjumlahan Baris 1
+      const add0Valid = usesExactFamilyNumbers(add0, familySorted) && (add0[0] + add0[1] === add0[2]);
+      setRowBadge('add-0', add0Valid, add0Valid ? '✓ Benar' : '✗ Cek lagi');
+
+      // Validasi Penjumlahan Baris 2 (harus benar DAN berbeda urutan dari baris 1)
+      const add1MathValid = usesExactFamilyNumbers(add1, familySorted) && (add1[0] + add1[1] === add1[2]);
+      const add1Distinct = !(add0[0] === add1[0] && add0[1] === add1[1]);
+      const add1Valid = add1MathValid && add1Distinct;
+      setRowBadge(
+        'add-1',
+        add1Valid,
+        add1Valid ? '✓ Benar' : (!add1Distinct && add1MathValid ? '✗ Kembar' : '✗ Cek lagi')
+      );
+
+      // Validasi Pengurangan Baris 1
+      const sub0Valid = usesExactFamilyNumbers(sub0, familySorted) && (sub0[0] - sub0[1] === sub0[2]);
+      setRowBadge('sub-0', sub0Valid, sub0Valid ? '✓ Benar' : '✗ Cek lagi');
+
+      // Validasi Pengurangan Baris 2 (harus benar DAN berbeda dari baris 1)
+      const sub1MathValid = usesExactFamilyNumbers(sub1, familySorted) && (sub1[0] - sub1[1] === sub1[2]);
+      const sub1Distinct = !(sub0[0] === sub1[0] && sub0[1] === sub1[1]);
+      const sub1Valid = sub1MathValid && sub1Distinct;
+      setRowBadge(
+        'sub-1',
+        sub1Valid,
+        sub1Valid ? '✓ Benar' : (!sub1Distinct && sub1MathValid ? '✗ Kembar' : '✗ Cek lagi')
+      );
+
+      if (add0Valid && add1Valid && sub0Valid && sub1Valid) {
+        showAct2Feedback(
+          'success',
+          'Berhasil! Empat kalimat ditulis dengan benar dan saling berhubungan.'
+        );
+      } else if ((!add1Distinct && add1MathValid) || (!sub1Distinct && sub1MathValid)) {
+        showAct2Feedback(
+          'error',
+          'Hampir benar! Kedua baris kalimat tidak boleh sama persis. Tukar posisi kedua bagian bilangan pada baris kedua ya!'
+        );
+      } else {
+        showAct2Feedback(
+          'error',
+          `Periksa kembali baris yang bertanda silang. Pastikan setiap kalimat memakai ketiga kartu (${stateAct2.cards.join(', ')}) dengan hasil yang tepat.`
+        );
+      }
+    }
+
+    function renderAct2() {
+      // Render 3 kartu bilangan besar
+      const container = document.getElementById('familyCardsContainer');
+      container.innerHTML = '';
+
+      const cardThemes = [
+        'from-[#C84B31] to-[#9E3722] border-[#7C2D12]',
+        'from-[#F28F3B] to-[#D97706] border-[#9A3412]',
+        'from-teal-600 to-emerald-700 border-teal-900'
+      ];
+
+      stateAct2.cards.forEach((num, idx) => {
+        const cardBtn = document.createElement('button');
+        cardBtn.type = 'button';
+        cardBtn.onclick = () => applyCardToActiveSlot(num);
+        cardBtn.className = `btn-3d w-24 h-32 sm:w-28 sm:h-36 rounded-3xl bg-gradient-to-b ${cardThemes[idx % 3]} text-white border-4 shadow-[0_6px_0_0_rgba(0,0,0,0.22)] flex flex-col items-center justify-between p-2.5 select-none`;
+        cardBtn.innerHTML = `
+          <span class="self-start text-xs font-extrabold bg-white/20 px-2 py-0.5 rounded-full">Kartu</span>
+          <span class="font-display text-4xl sm:text-5xl font-bold drop-shadow">${num}</span>
+          <span class="text-[11px] font-bold opacity-90">Ketuk Pilih</span>
+        `;
+        container.appendChild(cardBtn);
+      });
+
+      // Render semua slot pada tabel Penjumlahan & Pengurangan
+      ['add', 'sub'].forEach(type => {
+        for (let r = 0; r < 2; r++) {
+          for (let c = 0; c < 3; c++) {
+            const slotEl = document.getElementById(`slot-${type}-${r}-${c}`);
+            const val = stateAct2.slots[type][r][c];
+            const isActive =
+              stateAct2.activeSlot.type === type &&
+              stateAct2.activeSlot.row === r &&
+              stateAct2.activeSlot.col === c;
+
+            slotEl.textContent = val !== null ? String(val) : '?';
+            slotEl.classList.toggle('slot-active', isActive);
+            slotEl.classList.toggle('text-[#C84B31]', val !== null);
+            slotEl.classList.toggle('text-stone-400', val === null);
+          }
+        }
+      });
+    }
+
+    /* =========================================================================
+       4. BAGIAN 2: TAB "G. LATIHAN FORMATIF" (5 SOAL HALAMAN 30)
+       ========================================================================= */
+    const FORMATIVE_QUESTIONS = [
+      {
+        number: 1,
+        question: '14 − 6 = ....',
+        options: [
+          { key: 'A', text: '7' },
+          { key: 'B', text: '9' },
+          { key: 'C', text: '8' },
+          { key: 'D', text: '20' }
+        ],
+        correctKey: 'C',
+        explanation: '14 dikurangi 6 sama dengan 8 (karena 8 + 6 = 14).'
+      },
+      {
+        number: 2,
+        question: '15 − □ = 9. Bilangan yang tepat untuk mengisi □ adalah ....',
+        options: [
+          { key: 'A', text: '6' },
+          { key: 'B', text: '24' },
+          { key: 'C', text: '7' },
+          { key: 'D', text: '5' }
+        ],
+        correctKey: 'A',
+        explanation: '15 − 6 = 9, jadi bilangan yang tepat untuk mengisi kotak kosong adalah 6.'
+      },
+      {
+        number: 3,
+        question: 'Kalimat pengurangan yang dapat dibuat dari 9 + 7 = 16 adalah ....',
+        options: [
+          { key: 'A', text: '16 + 7 = 9' },
+          { key: 'B', text: '7 − 9 = 16' },
+          { key: 'C', text: '16 − 7 = 9' },
+          { key: 'D', text: '9 − 7 = 16' }
+        ],
+        correctKey: 'C',
+        explanation: 'Dari keluarga bilangan 9, 7, dan 16, kalimat pengurangannya adalah 16 − 7 = 9 (atau 16 − 9 = 7).'
+      },
+      {
+        number: 4,
+        question: 'Kalimat yang salah adalah ....',
+        options: [
+          { key: 'A', text: '12 − 4 = 8' },
+          { key: 'B', text: '10 − 3 = 7' },
+          { key: 'C', text: '15 − 6 = 9' },
+          { key: 'D', text: '13 − 5 = 9' }
+        ],
+        correctKey: 'D',
+        explanation: '13 − 5 seharusnya sama dengan 8, bukan 9. Jadi kalimat 13 − 5 = 9 adalah kalimat yang salah.'
+      },
+      {
+        number: 5,
+        question: 'Ada 17 layang-layang di langit. Beberapa terbang jauh sehingga tersisa 9. Kalimat matematika yang tepat adalah ....',
+        options: [
+          { key: 'A', text: '17 + □ = 9' },
+          { key: 'B', text: '17 − □ = 9' },
+          { key: 'C', text: '□ − 17 = 9' },
+          { key: 'D', text: '9 − 17 = □' }
+        ],
+        correctKey: 'B',
+        explanation: 'Awalnya ada 17 layang-layang, berkurang beberapa (□), dan tersisa 9. Maka kalimatnya adalah 17 − □ = 9.'
+      }
+    ];
+
+    const stateQuiz = {
+      currentIndex: 0,
+      userAnswers: Array(5).fill(null), // menyimpan 'A' | 'B' | 'C' | 'D'
+      showSummary: false
+    };
+
+    function selectQuizAnswer(optionKey) {
+      // Kunci jawaban setelah siswa memilih agar evaluasi mandiri tetap objektif
+      if (stateQuiz.userAnswers[stateQuiz.currentIndex] !== null) return;
+      stateQuiz.userAnswers[stateQuiz.currentIndex] = optionKey;
+      renderQuiz();
+    }
+
+    function jumpToQuizQuestion(index) {
+      stateQuiz.showSummary = false;
+      stateQuiz.currentIndex = index;
+      renderQuiz();
+    }
+
+    function navigateQuiz(delta) {
+      const nextIdx = stateQuiz.currentIndex + delta;
+      if (nextIdx >= 0 && nextIdx < FORMATIVE_QUESTIONS.length) {
+        stateQuiz.currentIndex = nextIdx;
+        renderQuiz();
+      } else if (nextIdx >= FORMATIVE_QUESTIONS.length) {
+        stateQuiz.showSummary = true;
+        renderQuiz();
+      }
+    }
+
+    function resetQuiz() {
+      stateQuiz.currentIndex = 0;
+      stateQuiz.userAnswers = Array(5).fill(null);
+      stateQuiz.showSummary = false;
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const answeredCount = stateQuiz.userAnswers.filter(a => a !== null).length;
+      const correctCount = stateQuiz.userAnswers.reduce((acc, ans, idx) => {
+        return acc + (ans === FORMATIVE_QUESTIONS[idx].correctKey ? 1 : 0);
+      }, 0);
+      const score = correctCount * 20;
+
+      document.getElementById('quizAnsweredProgress').textContent = `${answeredCount} / 5`;
+      document.getElementById('quizLiveScore').textContent = String(score);
+
+      // Render indikator nomor soal 1 - 5
+      const pillsEl = document.getElementById('quizNumberPills');
+      pillsEl.innerHTML = '';
+      FORMATIVE_QUESTIONS.forEach((q, idx) => {
+        const userAns = stateQuiz.userAnswers[idx];
+        const isCurrent = !stateQuiz.showSummary && stateQuiz.currentIndex === idx;
+
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.onclick = () => jumpToQuizQuestion(idx);
+
+        let pillStyle = 'bg-white text-stone-700 border-stone-300';
+        if (userAns !== null) {
+          pillStyle = userAns === q.correctKey
+            ? 'bg-emerald-500 text-white border-emerald-700'
+            : 'bg-[#C84B31] text-white border-[#9E3722]';
+        }
+        if (isCurrent) {
+          pillStyle += ' ring-4 ring-orange-300 scale-105';
+        }
+
+        pill.className = `btn-3d w-10 h-10 rounded-xl font-display font-bold text-base border-2 ${pillStyle}`;
+        pill.textContent = String(q.number);
+        pillsEl.appendChild(pill);
+      });
+
+      const activeCard = document.getElementById('quizActiveCard');
+      const summaryCard = document.getElementById('quizSummaryCard');
+
+      if (stateQuiz.showSummary) {
+        activeCard.classList.add('hidden');
+        summaryCard.classList.remove('hidden');
+        renderQuizSummary(correctCount, score);
+        return;
+      }
+
+      activeCard.classList.remove('hidden');
+      summaryCard.classList.add('hidden');
+
+      const currentQ = FORMATIVE_QUESTIONS[stateQuiz.currentIndex];
+      const chosenKey = stateQuiz.userAnswers[stateQuiz.currentIndex];
+      const isAnswered = chosenKey !== null;
+
+      document.getElementById('quizQuestionBadge').textContent = `Soal ${currentQ.number} dari ${FORMATIVE_QUESTIONS.length}`;
+      const statusTag = document.getElementById('quizQuestionStatusTag');
+      if (!isAnswered) {
+        statusTag.className = 'text-xs font-extrabold px-3 py-1 rounded-full bg-stone-100 text-stone-500';
+        statusTag.textContent = 'Pilih salah satu jawaban';
+      } else if (chosenKey === currentQ.correctKey) {
+        statusTag.className = 'text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800';
+        statusTag.textContent = '✓ Jawaban Benar (+20)';
+      } else {
+        statusTag.className = 'text-xs font-extrabold px-3 py-1 rounded-full bg-rose-100 text-[#C84B31]';
+        statusTag.textContent = '✗ Jawaban Kurang Tepat';
+      }
+
+      document.getElementById('quizQuestionText').textContent = `${currentQ.number}. ${currentQ.question}`;
+
+      // Render opsi A, B, C, D
+      const optsContainer = document.getElementById('quizOptionsContainer');
+      optsContainer.innerHTML = '';
+
+      currentQ.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = isAnswered;
+        btn.onclick = () => selectQuizAnswer(opt.key);
+
+        let btnClass = 'bg-white hover:bg-orange-50 text-stone-800 border-orange-300 shadow-[0_4px_0_0_#FDBA74]';
+        let badgeClass = 'bg-orange-100 text-[#C84B31]';
+
+        if (isAnswered) {
+          if (opt.key === currentQ.correctKey) {
+            btnClass = 'bg-emerald-50 text-emerald-950 border-emerald-500 shadow-[0_4px_0_0_#10B981]';
+            badgeClass = 'bg-emerald-600 text-white';
+          } else if (opt.key === chosenKey) {
+            btnClass = 'bg-rose-50 text-rose-950 border-[#C84B31] shadow-[0_4px_0_0_#C84B31]';
+            badgeClass = 'bg-[#C84B31] text-white';
+          } else {
+            btnClass = 'bg-stone-50 text-stone-400 border-stone-200 opacity-70';
+            badgeClass = 'bg-stone-200 text-stone-500';
+          }
+        }
+
+        btn.className = `btn-3d p-4 rounded-2xl border-2 text-left flex items-center gap-3.5 transition-all ${btnClass}`;
+        btn.innerHTML = `
+          <span class="w-10 h-10 rounded-xl font-display font-bold text-lg flex items-center justify-center shrink-0 ${badgeClass}">
+            ${opt.key}
+          </span>
+          <span class="font-display text-lg sm:text-xl font-bold">${opt.text}</span>
+        `;
+        optsContainer.appendChild(btn);
+      });
+
+      // Penjelasan singkat setelah menjawab
+      const expBox = document.getElementById('quizExplanationBox');
+      if (isAnswered) {
+        expBox.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'border-emerald-400', 'bg-rose-50', 'text-rose-900', 'border-rose-300');
+        if (chosenKey === currentQ.correctKey) {
+          expBox.classList.add('bg-emerald-50', 'text-emerald-900', 'border-emerald-400');
+          expBox.textContent = `🎉 Benar! ${currentQ.explanation}`;
+        } else {
+          expBox.classList.add('bg-rose-50', 'text-rose-900', 'border-rose-300');
+          expBox.textContent = `💡 Jawaban yang tepat adalah ${currentQ.correctKey}. ${currentQ.explanation}`;
+        }
+      } else {
+        expBox.classList.add('hidden');
+      }
+
+      // Tombol Navigasi Bawah
+      const btnPrev = document.getElementById('btnQuizPrev');
+      const btnNext = document.getElementById('btnQuizNext');
+      btnPrev.disabled = stateQuiz.currentIndex === 0;
+
+      if (stateQuiz.currentIndex === FORMATIVE_QUESTIONS.length - 1) {
+        btnNext.textContent = '🏆 Lihat Nilai Akhir';
+      } else {
+        btnNext.textContent = 'Soal Berikutnya →';
+      }
+    }
+
+    function renderQuizSummary(correctCount, score) {
+      const wrongCount = FORMATIVE_QUESTIONS.length - correctCount;
+      document.getElementById('summaryCorrectCount').textContent = String(correctCount);
+      document.getElementById('summaryWrongCount').textContent = String(wrongCount);
+      document.getElementById('summaryFinalScore').textContent = String(score);
+
+      const predicateEl = document.getElementById('quizFinalPredicate');
+      if (score === 100) {
+        predicateEl.textContent = 'Sempurna! Semua soal dijawab dengan tepat. Kamu hebat!';
+      } else if (score >= 80) {
+        predicateEl.textContent = 'Bagus sekali! Pemahamanmu sudah sangat baik.';
+      } else if (score >= 60) {
+        predicateEl.textContent = 'Cukup baik! Yuk perhatikan pembahasan soal yang masih keliru.';
+      } else {
+        predicateEl.textContent = 'Tetap semangat! Coba ulangi latihan setelah berlatih di Tab Aktivitas Interaktif.';
+      }
+
+      const reviewList = document.getElementById('summaryReviewList');
+      reviewList.innerHTML = '';
+
+      FORMATIVE_QUESTIONS.forEach((q, idx) => {
+        const userAns = stateQuiz.userAnswers[idx];
+        const isRight = userAns === q.correctKey;
+
+        const item = document.createElement('div');
+        item.className = `p-3.5 rounded-2xl border-2 text-xs sm:text-sm ${
+          isRight ? 'bg-emerald-50/70 border-emerald-300' : 'bg-rose-50/70 border-rose-300'
+        }`;
+        item.innerHTML = `
+          <div class="font-display font-bold text-stone-800">
+            ${q.number}. ${q.question}
+          </div>
+          <div class="mt-1 font-bold ${isRight ? 'text-emerald-800' : 'text-[#C84B31]'}">
+            Jawabanmu: ${userAns ?? 'Belum dijawab'} • Kunci: ${q.correctKey}
+          </div>
+          <div class="mt-0.5 text-stone-600">${q.explanation}</div>
+        `;
+        reviewList.appendChild(item);
+      });
+    }
+
+    /* =========================================================================
+       INISIALISASI AWAL
+       ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAct1();
+      renderAct1Table();
+      renderAct2();
+      renderQuiz();
+    });
+  </script>
+</body>
+</html>
